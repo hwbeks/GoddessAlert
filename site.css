@@ -66,18 +66,18 @@ nav {
 
 /* VALUES BAND */
 .values-band { background: var(--card); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
-.values-inner { display: flex; flex-wrap: wrap; gap: 16px 40px; justify-content: space-between; padding: 22px 24px; }
+.values-inner { display: grid; grid-template-columns: 1fr; gap: 14px 32px; padding: 22px 24px; }
 .value-item { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--body); }
 .value-item .i { color: var(--blue); }
 
 /* QUOTE */
-.quote { padding: 96px 0 24px; text-align: center; }
+.quote { padding: 80px 0 8px; text-align: center; }
 .quote-text { font-size: clamp(22px, 3.4vw, 32px); font-weight: 500; line-height: 1.4; letter-spacing: -0.01em; max-width: 720px; margin: 0 auto 16px; }
 .quote-text em { font-style: normal; color: var(--blue); }
 .quote-attr { font-size: 13px; color: var(--muted); }
 
 /* SECTIONS */
-section { padding: 88px 0; }
+section { padding: 64px 0; }
 .section-tag { font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--blue); margin-bottom: 14px; }
 .section-title { font-size: clamp(28px, 4.5vw, 44px); font-weight: 700; line-height: 1.12; letter-spacing: -0.02em; margin-bottom: 16px; max-width: 680px; }
 .section-title em { font-style: normal; color: var(--blue); }
@@ -88,12 +88,21 @@ section { padding: 88px 0; }
 .card-title { font-size: 17px; font-weight: 600; margin-bottom: 6px; }
 .card-text { font-size: 15px; color: var(--muted); }
 
-.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-.grid-features { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
-.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+/* Vaste kolommen per breedte, zodat er nooit één kaart alleen op een rij valt. */
+.grid-3, .grid-features, .grid-2, .steps, .impact-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+.grid-2 { align-items: start; }
+@media (min-width: 560px) {
+  .grid-features, .steps { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 760px) {
+  .grid-3, .grid-features, .impact-grid, .values-inner { grid-template-columns: repeat(3, 1fr); }
+  .grid-2 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 960px) {
+  .steps { grid-template-columns: repeat(4, 1fr); }
+}
 
 /* STEPS (Romeinse cijfers) */
-.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
 .step { background: var(--card); border: 1px solid var(--rule); border-radius: 16px; padding: 26px; }
 .numeral { font-family: var(--serif); font-size: 30px; line-height: 1; color: var(--blue); margin-bottom: 18px; display: block; }
 .step-title { font-size: 17px; font-weight: 600; margin-bottom: 6px; }
@@ -112,7 +121,7 @@ section { padding: 88px 0; }
 .navy-block .section-tag { color: var(--navy-soft); }
 .navy-block h2 { font-size: clamp(26px, 4vw, 38px); font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 40px; max-width: 620px; }
 .navy-block h2 em { font-style: normal; color: var(--navy-soft); }
-.impact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; }
+.impact-grid { gap: 28px; }
 .impact-item .i { color: var(--navy-soft); margin-bottom: 14px; width: 26px; height: 26px; }
 .impact-title { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
 .impact-body { font-size: 14px; color: var(--navy-soft); line-height: 1.65; }
@@ -137,7 +146,7 @@ section { padding: 88px 0; }
 .cta-block h2 em { font-style: normal; color: var(--navy-soft); }
 .cta-block p { font-size: 17px; color: var(--navy-soft); max-width: 480px; margin: 0 auto 32px; }
 .cta-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
-.cta-note { font-size: 13px; color: var(--navy-soft); margin-top: 18px; margin-bottom: 0 !important; }
+.cta-block .cta-note { font-size: 13px; color: var(--navy-soft); margin: 24px auto 0; }
 
 /* INVITE (verborgen tot send-invite terug is) */
 .invite-section { background: var(--card); border: 1px solid var(--rule); border-radius: 16px; padding: 44px 36px; max-width: 600px; margin: 0 auto; text-align: center; }
@@ -178,9 +187,8 @@ footer { background: var(--card); border-top: 1px solid var(--rule); }
 @media (max-width: 640px) {
   .nav-instagram span, .nav-login { display: none; }
   .hero { padding: 64px 0 56px; }
-  section { padding: 64px 0; }
+  section { padding: 48px 0; }
   .navy-block, .cta-block { padding: 40px 24px; border-radius: 16px; }
   .invite-section { padding: 32px 20px; }
-  .values-inner { flex-direction: column; }
   .footer-inner { flex-direction: column; align-items: flex-start; }
 }
