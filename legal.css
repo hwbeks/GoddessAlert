@@ -1,0 +1,318 @@
+/* Gedeelde stijl voor terms.html en privacy.html.
+   Zakelijke stijl van de app (december 2026): navy, lichtgrijs en wit; Inter,
+   Source Serif 4 alleen als accent voor de sectienummers. Zie GoddessAlert-app/src/theme.js. */
+
+:root {
+  --navy: #0F1E3A;        /* T.accent / T.text */
+  --blue: #2B4C7E;        /* T.blue: labels, links */
+  --navy-soft: #AFC0DB;   /* T.navySoft: tekst op navy */
+  --bg: #EEF1F5;          /* T.bg */
+  --card: #FFFFFF;        /* T.card */
+  --rule: #D9DEE7;        /* T.border */
+  --muted: #5B6577;       /* T.muted */
+  --body: #2E3A50;        /* lopende tekst */
+  --red: #B42318;         /* T.red */
+  --font: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --serif: 'Source Serif 4', Georgia, serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--navy);
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+header {
+  background: var(--navy);
+  padding: 24px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: var(--font);
+  font-size: 18px;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.logo span {
+  color: var(--navy-soft);
+  font-size: 13px;
+  font-weight: 400;
+  margin-left: 14px;
+}
+
+.hero {
+  background: var(--navy);
+  padding: 48px 40px 44px;
+  text-align: center;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.hero-label {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--navy-soft);
+  margin-bottom: 12px;
+}
+
+.hero h1 {
+  font-size: clamp(30px, 5vw, 42px);
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: -0.01em;
+  margin-bottom: 12px;
+}
+
+.hero-meta {
+  font-size: 13px;
+  color: var(--navy-soft);
+}
+
+.container {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 56px 40px 96px;
+}
+
+.toc {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  padding: 24px 28px;
+  margin-bottom: 48px;
+  border-radius: 12px;
+}
+
+.toc-title {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+.toc ol {
+  list-style: none;
+  counter-reset: toc;
+  columns: 2;
+  gap: 0 32px;
+}
+
+@media (max-width: 560px) { .toc ol { columns: 1; } }
+
+.toc li {
+  counter-increment: toc;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.toc li a { color: var(--blue); text-decoration: none; }
+.toc li a:hover { text-decoration: underline; }
+
+section {
+  margin-bottom: 48px;
+  padding-top: 8px;
+}
+
+section + section {
+  border-top: 1px solid var(--rule);
+  padding-top: 48px;
+}
+
+h2 {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 18px;
+  letter-spacing: -0.01em;
+}
+
+h2 .section-num {
+  font-family: var(--serif);
+  font-weight: 400;
+  color: var(--blue);
+  margin-right: 10px;
+}
+
+h3 {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin: 28px 0 10px;
+}
+
+p { margin-bottom: 16px; color: var(--body); }
+p:last-child { margin-bottom: 0; }
+strong { font-weight: 600; color: var(--navy); }
+a { color: var(--blue); }
+
+ul, ol {
+  margin: 12px 0 16px 20px;
+  color: var(--body);
+}
+
+li { margin-bottom: 6px; }
+
+.highlight {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--navy);
+  padding: 16px 20px;
+  margin: 20px 0;
+  font-size: 15px;
+  color: var(--muted);
+  border-radius: 0 12px 12px 0;
+}
+
+.highlight.warning {
+  border-left-color: var(--red);
+  background: #FDF3F2;
+}
+
+.highlight.warning strong { color: var(--red); }
+
+.price-grid,
+.rights-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+  margin: 20px 0;
+}
+
+.price-card,
+.right-card {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  padding: 18px 20px;
+  border-radius: 12px;
+}
+
+.price-card .plan-name,
+.right-card .right-title {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 8px;
+}
+
+.price-card .price {
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+
+.price-card .price-note { font-size: 13px; color: var(--muted); }
+
+.right-card p {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.intl-section {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 22px 26px;
+  margin-bottom: 18px;
+}
+
+.intl-section h3 {
+  margin-top: 0;
+  color: var(--navy);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+
+.intl-flag {
+  font-size: 20px;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  background: var(--card);
+  border: 1px solid var(--rule);
+}
+
+thead th {
+  background: var(--navy);
+  color: #fff;
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 12px 16px;
+  text-align: left;
+}
+
+tbody tr { border-bottom: 1px solid var(--rule); }
+tbody tr:last-child { border-bottom: none; }
+tbody tr:nth-child(even) { background: #F7F9FB; }
+
+td {
+  padding: 12px 16px;
+  color: var(--body);
+  vertical-align: top;
+}
+
+td:first-child { font-weight: 500; color: var(--navy); }
+.privacy td:first-child { white-space: nowrap; }
+
+.contact-block {
+  background: var(--navy);
+  color: #fff;
+  padding: 32px 36px;
+  border-radius: 12px;
+  margin-top: 40px;
+}
+
+.contact-block h3 {
+  color: var(--navy-soft);
+  margin-top: 0;
+  margin-bottom: 14px;
+  font-size: 12px;
+}
+
+.contact-block p { color: rgba(255,255,255,0.8); margin-bottom: 8px; }
+.contact-block a { color: #fff; text-decoration: underline; }
+
+footer {
+  background: var(--navy);
+  padding: 28px 40px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--navy-soft);
+}
+
+footer p { color: var(--navy-soft); margin-bottom: 0; }
+footer a { color: #fff; text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+
+@media (max-width: 600px) {
+  header, .hero { padding-left: 24px; padding-right: 24px; }
+  .container { padding: 40px 20px 72px; }
+  .contact-block { padding: 26px 22px; }
+}
