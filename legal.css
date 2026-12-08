@@ -1,20 +1,4 @@
-/* Gedeelde stijl voor terms.html en privacy.html.
-   Zakelijke stijl van de app (december 2026): navy, lichtgrijs en wit; Inter,
-   Source Serif 4 alleen als accent voor de sectienummers. Zie GoddessAlert-app/src/theme.js. */
-
-:root {
-  --navy: #0F1E3A;        /* T.accent / T.text */
-  --blue: #2B4C7E;        /* T.blue: labels, links */
-  --navy-soft: #AFC0DB;   /* T.navySoft: tekst op navy */
-  --bg: #EEF1F5;          /* T.bg */
-  --card: #FFFFFF;        /* T.card */
-  --rule: #D9DEE7;        /* T.border */
-  --muted: #5B6577;       /* T.muted */
-  --body: #2E3A50;        /* lopende tekst */
-  --red: #B42318;         /* T.red */
-  --font: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --serif: 'Source Serif 4', Georgia, serif;
-}
+/* Stijl voor terms.html en privacy.html. Kleuren en lettertypen komen uit tokens.css. */
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 

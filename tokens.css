@@ -1,0 +1,20 @@
+/* Merkbasis voor goddessalert.com: dezelfde waarden als de app (GoddessAlert-app/src/theme.js).
+   Wijzig kleuren of lettertypen hier, niet in de losse paginastijlen (site.css, legal.css). */
+
+:root {
+  --navy: #0F1E3A;        /* T.accent / T.text */
+  --blue: #2B4C7E;        /* T.blue: labels, links, accenten */
+  --navy-soft: #AFC0DB;   /* T.navySoft: tekst op navy */
+  --bg: #EEF1F5;          /* T.bg */
+  --card: #FFFFFF;        /* T.card */
+  --soft: #E6ECF5;        /* T.accentSoft */
+  --rule: #D9DEE7;        /* T.border */
+  --muted: #5B6577;       /* T.muted */
+  --faint: #8A93A3;       /* T.faint */
+  --body: #2E3A50;        /* lopende tekst */
+  --red: #B42318;         /* T.red */
+  --green: #1E7B4F;       /* T.green */
+  --font: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --serif: 'Source Serif 4', Georgia, serif; /* alleen voor Romeinse cijfers */
+  --radius: 12px;
+}
