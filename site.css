@@ -185,7 +185,8 @@ footer { background: var(--card); border-top: 1px solid var(--rule); }
 
 /* RESPONSIVE */
 @media (max-width: 640px) {
-  .nav-instagram span, .nav-login { display: none; }
+  .nav-instagram { display: none; } /* staat ook in de footer; "Log in" moet op de telefoon blijven */
+  .nav-right { gap: 16px; }
   .hero { padding: 64px 0 56px; }
   section { padding: 48px 0; }
   .navy-block, .cta-block { padding: 40px 24px; border-radius: 16px; }
